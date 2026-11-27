@@ -108,7 +108,9 @@ $('s-img').addEventListener('change', function(e){
 });
 
 function open(msg){
-  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+  window.location.href =
+    'https://api.whatsapp.com/send?phone=' +
+    WA + '&text=' + encodeURIComponent(msg);
 }
 
 $('s-send').addEventListener('click', function(){
