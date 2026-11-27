@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سوق العربيات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#14213d;--muted:#5b6578;--brand:#0a7d4f;--brand2:#e8f5ee;--line:#d9dde5;--hero:#14213d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2030;--text:#eef1f7;--muted:#9aa5ba;--brand:#2fc285;--brand2:#16312a;--line:#2b3347;--hero:#0b0f17;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.7}
+.hero{background:var(--hero);color:#fff;text-align:center;padding:40px 16px 56px}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,6vw,40px);font-weight:800}
+.hero p{margin:0;opacity:.85}
+.wrap{max-width:720px;margin:-32px auto 40px;padding:0 14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tab{border:0;padding:14px 8px;border-radius:12px;font:inherit;font-weight:800;font-size:16px;background:var(--card);color:var(--muted);cursor:pointer;border:2px solid var(--line)}
+.tab[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{margin:0 0 4px;font-size:20px}
+.card .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+.full{grid-column:1/-1}
+.previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.previews img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.btn{margin-top:16px;width:100%;padding:14px;border:0;border-radius:12px;background:#25d366;color:#06361b;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.note{font-size:13px;color:var(--muted);background:var(--brand2);padding:10px 12px;border-radius:10px;margin-top:12px}
+.hidden{display:none}
+.err{color:#d33;font-size:13px;margin-top:8px;min-height:1em}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>🚗 سوق العربيات</h1>
+  <p>بيع أو اشتري عربيتك بسهولة، وطلبك يوصلنا مباشرة على واتساب</p>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-sell" aria-selected="true" data-t="sell">عندي عربية للبيع</button>
+    <button class="tab" role="tab" id="t-buy" aria-selected="false" data-t="buy">عايز أشتري عربية</button>
+  </div>
+
+  <section class="card" id="sell">
+    <h2>اعرض عربيتك للبيع</h2>
+    <p class="sub">سجّل بيانات العربية وصورها وابعتها لنا على واتساب</p>
+    <div class="grid">
+      <div><label>اسمك</label><input id="s-name" autocomplete="name"></div>
+      <div><label>رقم تليفونك</label><input id="s-phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+      <div><label>الماركة</label><input id="s-brand" placeholder="مثال: هيونداي"></div>
+      <div><label>الموديل / سنة الصنع</label><input id="s-model" placeholder="مثال: إلنترا 2020"></div>
+      <div><label>اللون</label><input id="s-color"></div>
+      <div><label>السعر المطلوب (جنيه)</label><input id="s-price" type="number" inputmode="numeric"></div>
+      <div><label>الممشى (كم)</label><input id="s-km" type="number" inputmode="numeric"></div>
+      <div><label>ناقل الحركة</label><select id="s-gear"><option>أوتوماتيك</option><option>مانيوال</option></select></div>
+      <div class="full"><label>ملاحظات عن الحالة</label><textarea id="s-note" rows="3" placeholder="الترخيص، الصيانة، أي تفاصيل أخرى"></textarea></div>
+      <div class="full"><label>صور العربية (حتى 5 صور)</label><input id="s-img" type="file" accept="image/*" multiple><div class="previews" id="s-prev"></div></div>
+    </div>
+    <div class="err" id="s-err"></div>
+    <button class="btn" id="s-send">📲 ابعت العربية على واتساب</button>
+    <div class="note">واتساب مبيسمحش بإرسال الصور تلقائيًا من المواقع، فبعد فتح المحادثة هترفق الصور بإيدك (زرار 📎) قبل الإرسال.</div>
+  </section>
+
+  <section class="card hidden" id="buy">
+    <h2>سجّل طلب شراء</h2>
+    <p class="sub">قولنا إنت عايز إيه وهنتواصل معاك أول ما نلاقي المناسب</p>
+    <div class="grid">
+      <div><label>اسمك</label><input id="b-name" autocomplete="name"></div>
+      <div><label>رقم تليفونك</label><input id="b-phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+      <div><label>الماركة المطلوبة</label><input id="b-brand" placeholder="مثال: تويوتا"></div>
+      <div><label>الموديل المطلوب</label><input id="b-model" placeholder="مثال: كورولا 2018 أو أحدث"></div>
+      <div><label>اللون المفضل</label><input id="b-color"></div>
+      <div><label>السعر / الميزانية (جنيه)</label><input id="b-price" type="number" inputmode="numeric"></div>
+      <div class="full"><label>ملاحظات إضافية</label><textarea id="b-note" rows="3"></textarea></div>
+    </div>
+    <div class="err" id="b-err"></div>
+    <button class="btn" id="b-send">📲 ابعت الطلب على واتساب</button>
+  </section>
+</main>
+
+<script>
+var WA = "201271289862";
+var $ = function(id){return document.getElementById(id)};
+var v = function(id){return $(id).value.trim()};
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    var sell = t.dataset.t === 'sell';
+    $('sell').classList.toggle('hidden', !sell);
+    $('buy').classList.toggle('hidden', sell);
+    $('t-sell').setAttribute('aria-selected', sell);
+    $('t-buy').setAttribute('aria-selected', !sell);
+  });
+});
+
+$('s-img').addEventListener('change', function(e){
+  var box = $('s-prev'); box.innerHTML = '';
+  Array.prototype.slice.call(e.target.files, 0, 5).forEach(function(f){
+    var img = document.createElement('img');
+    img.src = URL.createObjectURL(f); box.appendChild(img);
+  });
+});
+
+function open(msg){
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+$('s-send').addEventListener('click', function(){
+  if(!v('s-name') || !v('s-phone') || !v('s-brand') || !v('s-model') || !v('s-price')){
+    $('s-err').textContent = 'من فضلك املا الاسم والتليفون والماركة والموديل والسعر.'; return;
+  }
+  $('s-err').textContent = '';
+  var n = Math.min($('s-img').files.length, 5);
+  var m = '🚗 *عربية للبيع*\n' +
+    'الاسم: ' + v('s-name') + '\nالتليفون: ' + v('s-phone') + '\n' +
+    'الماركة: ' + v('s-brand') + '\nالموديل: ' + v('s-model') + '\n' +
+    'اللون: ' + (v('s-color') || '-') + '\nالسعر: ' + v('s-price') + ' جنيه\n' +
+    'الممشى: ' + (v('s-km') || '-') + ' كم\nناقل الحركة: ' + $('s-gear').value + '\n' +
+    'ملاحظات: ' + (v('s-note') || '-') + '\n' +
+    (n ? 'الصور: ' + n + ' (هرفقها في المحادثة)' : 'الصور: لا يوجد');
+  open(m);
+});
+
+$('b-send').addEventListener('click', function(){
+  if(!v('b-name') || !v('b-phone') || !v('b-model') || !v('b-price')){
+    $('b-err').textContent = 'من فضلك املا الاسم والتليفون والموديل والسعر.'; return;
+  }
+  $('b-err').textContent = '';
+  var m = '🔎 *طلب شراء عربية*\n' +
+    'الاسم: ' + v('b-name') + '\nالتليفون: ' + v('b-phone') + '\n' +
+    'الماركة: ' + (v('b-brand') || '-') + '\nالموديل: ' + v('b-model') + '\n' +
+    'اللون: ' + (v('b-color') || '-') + '\nالسعر/الميزانية: ' + v('b-price') + ' جنيه\n' +
+    'ملاحظات: ' + (v('b-note') || '-');
+  open(m);
+});
+</script>
+</body>
+</html>
